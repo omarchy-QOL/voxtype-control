@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import "../../../logic/TranscriptHistory.js" as HistoryLogic
 
 ListView {
@@ -23,7 +24,7 @@ ListView {
     radius: Style.cornerRadius
     color: copied ? transcriptList.history.warningColor
       : transcriptList.history.selectedId === modelData.id
-        ? Style.controlFill(false, true, transcriptList.history.foreground, Color.accent) : "transparent"
+        ? Style.controlFill(false, true, transcriptList.history.foreground, Commons.Color.accent) : "transparent"
 
     Behavior on color { ColorAnimation { duration: 120 } }
 

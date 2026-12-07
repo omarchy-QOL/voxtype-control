@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Rectangle {
@@ -9,7 +10,7 @@ Rectangle {
   anchors.fill: parent
   visible: root.history.confirming !== ""
   z: 10
-  color: Util.alpha(Color.background, 0.72)
+  color: Util.alpha(Commons.Color.background, 0.72)
 
   MouseArea {
     anchors.fill: parent
@@ -22,8 +23,8 @@ Rectangle {
     width: Math.min(parent.width - Style.space(32), Style.space(330))
     height: confirmContent.implicitHeight + Style.space(32)
     anchors.centerIn: parent
-    color: Color.background
-    borderSpec: Border.flat(Color.accent, Style.normalBorderWidth)
+    color: Commons.Color.background
+    borderSpec: Border.flat(Commons.Color.accent, Style.normalBorderWidth)
     radius: Style.cornerRadius
 
     MouseArea { anchors.fill: parent; onClicked: {} }

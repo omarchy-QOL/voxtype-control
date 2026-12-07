@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../../../logic/TranscriptHistory.js" as HistoryLogic
 
@@ -9,7 +10,7 @@ BorderSurface {
   required property var history
   property alias transcriptFlick: transcriptFlick
   color: "transparent"
-  borderSpec: Border.controlSpec("normal", root.history.foreground, Color.accent)
+  borderSpec: Border.controlSpec("normal", root.history.foreground, Commons.Color.accent)
   radius: Style.cornerRadius
 
   Column {

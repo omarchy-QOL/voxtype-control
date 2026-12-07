@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../transcripts" as Transcripts
 
@@ -12,11 +13,11 @@ KeyboardPanel {
     required property var backendUi
     property var backendTools: [backendUi]
     property bool editingReplacements: false
-    property color foreground: Color.foreground
+    property color foreground: Commons.Color.foreground
     property color dim: Qt.darker(foreground, 1.55)
-    property color urgent: Color.urgent
-    property color ready: Color.accent
-    property color warning: Color.urgent
+    property color urgent: Commons.Color.urgent
+    property color ready: Commons.Color.accent
+    property color warning: Commons.Color.urgent
     property string statusIcon: "󰍬"
     property color statusColor: foreground
     property color stateColor: foreground

@@ -1,12 +1,13 @@
 import QtQuick
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 
 QtObject {
   id: root
   property var palette: ({})
-  readonly property color ready: palette.green || palette.color2 || Color.accent
-  readonly property color warning: palette.yellow || palette.color3 || Color.urgent
+  readonly property color ready: palette.green || palette.color2 || Commons.Color.accent
+  readonly property color warning: palette.yellow || palette.color3 || Commons.Color.urgent
 
   function load(raw) {
     var colors = {}
@@ -18,7 +19,7 @@ QtObject {
   }
 
   property FileView theme: FileView {
-    path: Color.currentThemePath + "/colors.toml"
+    path: Commons.Color.currentThemePath + "/colors.toml"
     watchChanges: true
     printErrors: false
     onLoaded: root.load(text())
