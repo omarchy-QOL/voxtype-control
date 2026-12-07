@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 PopupWindow {
@@ -61,8 +62,8 @@ PopupWindow {
 
   BorderSurface {
     anchors.fill: parent
-    color: Color.tooltip.background
-    borderSpec: Border.surfaceSpec("tooltip", "border", Color.tooltip.border, Style.normalBorderWidth)
+    color: Commons.Color.tooltip.background
+    borderSpec: Border.surfaceSpec("tooltip", "border", Commons.Color.tooltip.border, Style.normalBorderWidth)
     radius: Style.cornerRadius
   }
 

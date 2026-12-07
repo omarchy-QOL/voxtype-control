@@ -1,10 +1,11 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Button {
   id: root
-  property color shortcutColor: Color.accent
+  property color shortcutColor: Commons.Color.accent
   Accessible.name: "Copy last transcript"
   tooltipText: "Copy last transcript\nrecorded to clipboard"
   implicitWidth: shortcut.implicitWidth + caption.implicitWidth

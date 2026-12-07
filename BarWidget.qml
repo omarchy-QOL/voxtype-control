@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "ui/shared/bar" as BarUi
 import "ui/shared/panel" as PanelUi
@@ -19,9 +20,9 @@ Panel {
     readonly property var voxtype: bar && bar.shell ? bar.shell.serviceFor(moduleName) : null
     readonly property var backendUi: voxtype && voxtype.backend === "hex" ? hexBackend : voxtypeBackend
     readonly property color foreground:
-        bar && bar.barForeground ? bar.barForeground : Color.foreground
+        bar && bar.barForeground ? bar.barForeground : Commons.Color.foreground
     readonly property color dim: Qt.darker(foreground, 1.55)
-    readonly property color urgent: bar && bar.urgent ? bar.urgent : Color.urgent
+    readonly property color urgent: bar && bar.urgent ? bar.urgent : Commons.Color.urgent
     readonly property color ready: stateColors.ready
     readonly property color warning: stateColors.warning
     readonly property color statusColor: voxtype && voxtype.recordingFailure ? warning : voxtype && voxtype.dictationState === "recording" ? urgent : voxtype && voxtype.reloading ? warning : voxtype && voxtype.readyFlash ? ready : voxtype && voxtype.dictationState === "transcribing" ? warning : voxtype && voxtype.available ? foreground : dim

@@ -1,12 +1,13 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 PanelKeyCatcher {
   id: root
   required property var service
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property string fontFamily: Style.font.family
   property int choice: 1
   readonly property bool canUnload: service.loaded && !service.busy && !service.dictating

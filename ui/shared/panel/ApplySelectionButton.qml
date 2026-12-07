@@ -1,12 +1,13 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Button {
   id: root
   property string label: ""
-  property color checkColor: Color.accent
-  property color busyColor: Color.accent
+  property color checkColor: Commons.Color.accent
+  property color busyColor: Commons.Color.accent
   property bool spinning: false
   Accessible.name: label
   implicitWidth: check.implicitWidth + caption.implicitWidth + contents.spacing

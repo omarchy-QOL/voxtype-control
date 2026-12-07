@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 Item {
     id: root
@@ -7,7 +8,7 @@ Item {
     required property string shortcut
     required property string suffix
     required property color shortcutColor
-    property color foreground: Color.foreground
+    property color foreground: Commons.Color.foreground
     property string fontFamily: Style.font.family
     property bool hasCursor: false
     property var labelVariants: []

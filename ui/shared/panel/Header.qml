@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Item {
@@ -8,7 +9,7 @@ Item {
     required property var service
     required property var panel
     property alias backendSwitcher: backendSwitcher
-    property color foreground: Color.foreground
+    property color foreground: Commons.Color.foreground
     property color dim: Qt.darker(foreground, 1.55)
     // The bar owns the state palette so the icon and panel never disagree.
     required property color statusColor
@@ -67,7 +68,7 @@ Item {
         implicitWidth: Math.min(root.width * 0.65, Math.max(modelText.implicitWidth, hardwareText.implicitWidth) + Style.space(16))
         implicitHeight: statusColumn.implicitHeight + Style.space(10)
         color: "transparent"
-        borderSpec: Border.controlSpec("normal", root.foreground, Color.accent)
+        borderSpec: Border.controlSpec("normal", root.foreground, Commons.Color.accent)
         radius: Style.cornerRadius
 
         Column {

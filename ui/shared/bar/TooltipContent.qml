@@ -1,11 +1,12 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 Row {
   id: root
   property string model: ""
   property string stateLabel: ""
-  property color stateColor: Color.foreground
+  property color stateColor: Commons.Color.foreground
   property string toolHint: ""
   property string fontFamily: Style.font.family
   spacing: Style.space(24)
@@ -14,7 +15,7 @@ Row {
     Text {
       text: root.model
       textFormat: Text.PlainText
-      color: Color.tooltip.text
+      color: Commons.Color.tooltip.text
       font.family: root.fontFamily
       font.pixelSize: Style.font.body
     }
@@ -32,7 +33,7 @@ Row {
     text: "L-click: Menu\n" + root.toolHint
     textFormat: Text.PlainText
     horizontalAlignment: Text.AlignRight
-    color: Color.tooltip.text
+    color: Commons.Color.tooltip.text
     font.family: root.fontFamily
     font.pixelSize: Style.font.body
   }
