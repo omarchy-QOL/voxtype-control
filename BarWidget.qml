@@ -63,10 +63,6 @@ Panel {
 
     Process {
         id: editorLauncher
-        stderr: StdioCollector {
-            id: editorErrors
-            waitForEnd: true
-        }
         onExited: function (code) {
             if (code === 0) {
                 if (root.voxtype)
@@ -74,7 +70,9 @@ Panel {
                 return;
             }
             if (root.voxtype)
-                root.voxtype.reportFailure(editorErrors.text || "Could not open replacements editor", "editor");
+                // The terminal only prints its own warnings here; the helper's
+                // notification carries the reason.
+                root.voxtype.reportFailure("Replacements were not saved", "editor");
             root.open();
         }
     }

@@ -4,27 +4,28 @@ Local dictation controls in the Omarchy bar. Choose a speech model, switch
 spoken languages, recover completed transcripts, and edit word replacements
 without leaving your desktop.
 
-## Screenshot
-
-Coming soon.
-
-<!-- Add the screenshot: ![Voxtype model and language controls](preview.png) -->
+![Voxtype Control with its model panel and transcripts](preview.png)
 
 ## Install
 
-Requires Omarchy Quattro, Voxtype with local models, and the separate
-`voxtype-control` helper (schema 4). The helper and models are **not bundled**;
-this plugin needs an already-configured Voxtype setup.
+Set up Omarchy's own dictation first, then add the
+[helper](https://github.com/omarchy-QOL/voxtype-control-helper) that switches
+models and keeps your transcripts, and the plugin:
 
 ```bash
+omarchy install dictation voxtype    # skip this if you dictate already
+git clone https://github.com/omarchy-QOL/voxtype-control-helper
+./voxtype-control-helper/install.sh
 omarchy plugin add https://github.com/omarchy-QOL/voxtype-control --enable
 ```
+
+It carries on with the model and shortcuts you have.
 
 ### Stock dictation indicator
 
 This plugin does not automatically replace the stock dictation indicator.
 To show only the plugin microphone, remove `Dictation` from the
-`omarchy.indicators` entry's `items` array in `~/.config/omarchy/shell.json`,
+`omarchy.indicators` entry's `items` array in `~/.config/omarchy/shell.json`.
 Disabling or removing the plugin does not restore that entry automatically
 (you have to add it back manually).
 
@@ -43,8 +44,8 @@ Disabling or removing the plugin does not restore that entry automatically
 - **Right-click**, or select **TUI**, to open Voxtype's terminal menu
   for model downloads and configuration.
 
-Parakeet v3 recognizes languages automatically. Canary requires **English** or
-**German**; select one before loading. Available choices depend on the model.
+Some models recognize the language automatically, others need you to pick one.
+The language list shows what the selected model supports.
 
 The header shows the current model; dropdowns show your pending selection.
 The GPU row identifies hardware, not a guarantee of GPU acceleration.
@@ -56,12 +57,6 @@ You can dictate immediately; the flash does not add a delay.
 Recording failures show a critical desktop notification. The microphone icon
 also pulses yellow for five seconds so failures from a desktop shortcut remain
 visible without a terminal.
-
-## Demo
-
-Video walkthrough coming soon.
-
-<!-- Add a GitHub video attachment URL here. -->
 
 ## Keybindings
 
@@ -83,9 +78,7 @@ history, arrow keys move, Enter copies, `Ctrl+D` deletes the selected entry,
 and `Ctrl+Shift+D` deletes all transcript history. Both deletions require
 confirmation.
 
-The Workflow setup also provides `Ctrl+Insert` for dictation and
-`Ctrl+Shift+Insert` for this panel. Desktop shortcuts are configured separately,
-not installed by the plugin.
+Omarchy's dictation shortcuts keep working. The plugin adds none of its own.
 
 ## Word replacements
 
@@ -100,23 +93,14 @@ entries keep their order. Finish dictation before saving.
 
 ## Transcript privacy and delivery
 
-The Workflow helper saves each completed, nonempty final transcript before
-Voxtype attempts output. It uses private atomic JSON files under
-`~/.local/state/voxtype-control/transcripts/`; audio is never retained and
-history is never synced automatically. Entries do not expire silently.
+The helper saves each finished dictation as text before Voxtype types it, so one
+that landed in the wrong window is not lost. The files are readable only by you,
+under `~/.local/state/voxtype-control/transcripts/`. Audio is never kept and
+nothing is sent anywhere. Entries stay until you delete them with `Ctrl+D` or
+`Ctrl+Shift+D`, also when you remove the plugin or the helper.
 
-The Workflow helper keeps delivery host-local and independent of history. Its
-OptiPlex profile can explicitly stage Voxtype paste mode with Shift+Insert;
-unvalidated hosts retain type mode.
-Automatic and spoken submission are disabled, so text remains an unsent draft.
-Paste mode updates the normal clipboard; selecting a history entry copies only
-after the clipboard command succeeds. A storage failure allows insertion to
-continue, shows a critical notification, and remains visible in the history view.
-
-History remains available while models are unloaded or ASR is unavailable.
-Removing the plugin or Workflow helper retains the transcript files. Use the
-confirmed `Ctrl+D` or `Ctrl+Shift+D` actions when removal is intended. The
-explicit `history clear` CLI command remains available.
+Dictated text is never submitted for you. If saving a transcript fails, the text
+is still typed and a notification tells you.
 
 ## Remove
 
@@ -124,8 +108,9 @@ explicit `history clear` CLI command remains available.
 omarchy plugin remove io.github.ilyazar.voxtype-control
 ```
 
-This removes the panel, not Voxtype, the helper, transcripts, models, or
-replacements. If you hid the stock dictation indicator, add `Dictation` back
+This removes the panel. To give dictation back to Voxtype's own service, also
+run the helper's `uninstall.sh`. Voxtype, transcripts, models and replacements
+stay. If you hid the stock dictation indicator, add `Dictation` back
 as described above.
 
 ## Development
