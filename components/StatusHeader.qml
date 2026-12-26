@@ -1,15 +1,16 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Item {
     id: root
 
     required property var service
-    property color foreground: Color.foreground
+    property color foreground: Commons.Color.foreground
     property color dim: Qt.darker(foreground, 1.55)
-    property color ready: Color.accent
-    property color urgent: Color.urgent
+    property color ready: Commons.Color.accent
+    property color urgent: Commons.Color.urgent
     required property color warning
     readonly property color stateColor: service && service.recordingFailure ? warning : service && service.stateLabel === "Ready" ? ready : foreground
     readonly property color statusColor: service && service.recordingFailure ? warning : service && service.dictationState === "recording" ? urgent : service && service.reloading ? warning : service && service.readyFlash ? ready : service && service.dictationState === "transcribing" ? warning : foreground
@@ -58,7 +59,7 @@ Item {
         implicitWidth: Math.min(root.width * 0.65, Math.max(modelText.implicitWidth, hardwareText.implicitWidth) + Style.space(16))
         implicitHeight: statusColumn.implicitHeight + Style.space(10)
         color: "transparent"
-        borderSpec: Border.controlSpec("normal", root.foreground, Color.accent)
+        borderSpec: Border.controlSpec("normal", root.foreground, Commons.Color.accent)
         radius: Style.cornerRadius
 
         Column {

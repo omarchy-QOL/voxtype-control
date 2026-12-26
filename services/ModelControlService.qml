@@ -227,7 +227,7 @@ QtObject {
     }
   }
   property Process follower: Process {
-    command: ["omarchy-voxtype-status"]
+    command: ["voxtype", "status", "--follow", "--format", "json"]
     running: true
     stdout: SplitParser {
       onRead: function(line) { root.updateFollower(line) }

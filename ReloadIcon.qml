@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 Item {
   id: root
@@ -7,7 +8,7 @@ Item {
   property string text: ""
   property string fontFamily: Style.font.family
   property real fontSize: Style.bar.iconFont
-  property color color: Color.foreground
+  property color color: Commons.Color.foreground
   property real progress: 0
 
   opacity: pulsing ? 0.75 + 0.25 * progress : 1

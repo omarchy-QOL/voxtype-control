@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../components" as Components
 import "../logic/TranscriptHistory.js" as HistoryLogic
@@ -10,11 +11,11 @@ PanelKeyCatcher {
   id: root
 
   required property var service
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property color dim: Qt.darker(foreground, 1.55)
-  property color urgent: Color.urgent
-  property color ready: Color.accent
-  property color warningColor: Color.urgent
+  property color urgent: Commons.Color.urgent
+  property color ready: Commons.Color.accent
+  property color warningColor: Commons.Color.urgent
   property string fontFamily: Style.font.family
   property string selectedId: ""
   property string copyingId: ""
@@ -238,7 +239,7 @@ PanelKeyCatcher {
           radius: Style.cornerRadius
           color: copied ? root.warningColor
             : root.selectedId === modelData.id
-              ? Style.controlFill(false, true, root.foreground, Color.accent) : "transparent"
+              ? Style.controlFill(false, true, root.foreground, Commons.Color.accent) : "transparent"
 
           Behavior on color { ColorAnimation { duration: 120 } }
 
@@ -292,7 +293,7 @@ PanelKeyCatcher {
         width: parent.width - transcriptList.width - parent.spacing
         height: parent.height
         color: "transparent"
-        borderSpec: Border.controlSpec("normal", root.foreground, Color.accent)
+        borderSpec: Border.controlSpec("normal", root.foreground, Commons.Color.accent)
         radius: Style.cornerRadius
 
         Column {
