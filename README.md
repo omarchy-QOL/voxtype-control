@@ -31,6 +31,8 @@ Disabling or removing the plugin does not restore that entry automatically
 
 ## Use
 
+![The panel with model, language and copy last transcript](images/panel.png)
+
 - **Left-click** the microphone to open model and language controls.
 - Choose an installed model and language, then select **Apply model/language**.
 - Wait for **Ready** before dictating. Finish dictation before switching.
@@ -95,6 +97,8 @@ Save and close to apply and return to the panel. New pairs append; existing
 entries keep their order. Finish dictation before saving.
 
 ## Transcript privacy and delivery
+
+![Transcripts with search and preview](images/transcripts.png)
 
 The helper saves each finished dictation as text before Voxtype types it, so one
 that landed in the wrong window is not lost. The files are readable only by you,
