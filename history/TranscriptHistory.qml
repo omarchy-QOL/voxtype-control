@@ -20,6 +20,7 @@ PanelKeyCatcher {
   property string copyingId: ""
   property string copiedId: ""
   property string confirming: ""
+  property string confirmingId: ""
   property int confirmChoice: 1
   readonly property int selectedIndex: HistoryLogic.indexForId(service.entries, selectedId)
   readonly property var selectedEntry: selectedIndex >= 0 ? service.entries[selectedIndex] : null
@@ -75,6 +76,7 @@ PanelKeyCatcher {
 
   function requestConfirmation(action) {
     if (action === "delete" && !root.selectedId) return
+    root.confirmingId = root.selectedId
     root.confirming = action
     root.confirmChoice = 1
     root.forceActiveFocus()
@@ -84,7 +86,7 @@ PanelKeyCatcher {
     if (root.confirmChoice === 1) { root.confirming = ""; root.focusSearch(); return }
     var action = root.confirming
     root.confirming = ""
-    if (action === "delete") root.service.remove(root.selectedId)
+    if (action === "delete") root.service.remove(root.confirmingId)
     else if (action === "clear") root.service.clear()
     Qt.callLater(root.focusSearch)
   }
@@ -137,7 +139,7 @@ PanelKeyCatcher {
 
   Timer {
     interval: 3000
-    running: root.visible
+    running: root.visible && root.confirming === ""
     repeat: true
     onTriggered: if (!root.service.busy) root.service.refresh(search.text)
   }
