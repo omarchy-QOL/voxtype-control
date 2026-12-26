@@ -21,6 +21,7 @@ TestCase {
   property int unloadCalls: 0
   property int underlyingActivations: 0
   property int statusRefreshes: 0
+  property int failures: 0
   property int historyRefreshes: 0
   property int historyCopies: 0
   property int historySelectionCopies: 0
@@ -477,6 +478,37 @@ TestCase {
     passed++
   }
 
+  function test_history_deletes_the_transcript_it_asked_about() {
+    historyDeletes = 0
+    historyFixture.entries = [
+      {id: "newer", timestamp: "2026-01-02T00:00:00Z", text: "newer"},
+      {id: "oldest", timestamp: "2026-01-01T00:00:00Z", text: "oldest"}
+    ]
+    historyView.visible = true
+    historyView.selectedId = "oldest"
+    historyView.requestConfirmation("delete")
+    // A new dictation pushes the oldest entry off the limited list.
+    historyFixture.entries = [
+      {id: "newest", timestamp: "2026-01-03T00:00:00Z", text: "newest"},
+      {id: "newer", timestamp: "2026-01-02T00:00:00Z", text: "newer"}
+    ]
+    historyView.confirmChoice = 0
+    historyView.confirm()
+    compare(historyDeletes, 1)
+    compare(historyQuery, "oldest")
+
+    historyView.selectedId = "newer"
+    historyView.requestConfirmation("delete")
+    historyRefreshes = 0
+    wait(3200)
+    compare(historyRefreshes, 0, "the list must hold still behind the question")
+    historyView.confirmChoice = 1
+    historyView.confirm()
+    compare(historyDeletes, 1)
+    historyView.visible = false
+    passed++
+  }
+
   function test_history_highlight_copies_exact_selection() {
     historySelectionCopies = 0
     historySelectionText = ""
@@ -603,12 +635,14 @@ TestCase {
     shortcutFooterFixture.visible = false
     shortcutFooterFixture.parent = test
     footerTui.enabled = true
-    if (qtest_results.failed)
+    if (qtest_results.failed) {
+      failures++
       console.error("VOXTYPE_CASE_FAILED: " + qtest_results.functionName + " " + qtest_results.dataTag)
+    }
   }
 
   function cleanupTestCase() {
-    if (passed === 33) console.log("VOXTYPE_QML_TESTS_PASSED")
+    if (failures === 0 && passed === 34) console.log("VOXTYPE_QML_TESTS_PASSED")
     else console.error("VOXTYPE_QML_TESTS_FAILED: " + passed)
   }
 

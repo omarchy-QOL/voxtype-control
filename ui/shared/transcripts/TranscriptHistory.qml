@@ -20,6 +20,7 @@ PanelKeyCatcher {
   property string copyingId: ""
   property string copiedId: ""
   property string confirming: ""
+  property string confirmingId: ""
   property int confirmChoice: 1
   readonly property bool confirmingClose: confirming === "close"
   readonly property int selectedIndex: HistoryLogic.indexForId(service.entries, selectedId)
@@ -81,6 +82,7 @@ PanelKeyCatcher {
 
   function requestConfirmation(action) {
     if (action === "delete" && !root.selectedId) return
+    root.confirmingId = root.selectedId
     root.confirming = action
     root.confirmChoice = action === "close" ? 0 : 1
     root.forceActiveFocus()
@@ -92,7 +94,7 @@ PanelKeyCatcher {
     root.confirming = ""
     if (!accepted) { root.focusSearch(); return }
     if (action === "close") { root.panelCloseRequested(); return }
-    if (action === "delete") root.service.remove(root.selectedId)
+    if (action === "delete") root.service.remove(root.confirmingId)
     else if (action === "clear") root.service.clear()
     Qt.callLater(root.focusSearch)
   }
@@ -148,7 +150,7 @@ PanelKeyCatcher {
 
   Timer {
     interval: 3000
-    running: root.visible
+    running: root.visible && root.confirming === ""
     repeat: true
     onTriggered: if (!root.service.busy) root.service.refresh(search.text)
   }

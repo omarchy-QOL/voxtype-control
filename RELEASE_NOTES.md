@@ -14,6 +14,8 @@ Release candidate on `dev`; promotion to `main` remains pending.
 - Keep shared replacements and durable transcript history outside the plugin.
 - Provide transcript search, scrolling, copy-on-selection, clipboard feedback,
   and confirmed deletion. Full-entry copies offer a default-yes close prompt.
+- Delete exactly the transcript the dialog asked about, also when a new
+  dictation arrives while it is open.
 - Report recording failures through notifications and the microphone indicator.
 
 ## Dependencies and ownership
@@ -34,7 +36,7 @@ removing the plugin.
 
 ## Validation and remaining gates
 
-The plugin passes native validation, Qt 6 lint, JavaScript checks, and 33
+The plugin passes native validation, Qt 6 lint, JavaScript checks, and 34
 isolated Quickshell/QML cases. The companion helper passes its full suite, including real CLI configuration
 validation, with no skips.
 
