@@ -4,8 +4,8 @@
 
 The service and bar widget run inside Omarchy's shell. The external
 `voxtype-control` helper owns configuration and systemd operations; the plugin
-does not install runtimes or models. Workflow's application setup supplies
-the helper through `apps/voxtype-setup/setup_voxtype.sh`.
+does not install runtimes or models. The helper lives in
+<https://github.com/omarchy-QOL/voxtype-control-helper>.
 
 - `list` supplies model IDs, installed status, language codes, and blockers.
 - `status` uses schema 4 for selection, process readiness, and operation state.
