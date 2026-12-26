@@ -1,14 +1,15 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Column {
   id: root
   property string message: ""
   property bool warning: false
-  property color warningColor: Color.accent
+  property color warningColor: Commons.Color.accent
   property string fontFamily: Style.font.family
-  readonly property color noticeColor: warning ? warningColor : Color.urgent
+  readonly property color noticeColor: warning ? warningColor : Commons.Color.urgent
   visible: message !== ""
   spacing: Style.space(5)
 
@@ -28,5 +29,5 @@ Column {
     font.family: root.fontFamily
     font.pixelSize: Style.font.caption
   }
-  PanelSeparator { foreground: Color.foreground }
+  PanelSeparator { foreground: Commons.Color.foreground }
 }
