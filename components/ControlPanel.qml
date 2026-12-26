@@ -24,7 +24,9 @@ KeyboardPanel {
     property int actionIndex: 0
     property bool unloadingModel: false
     property bool showingHistory: false
-    readonly property var controlRows: [[backendDropdown, unloadButton], [languageDropdown], [applyButton], [configureButton, configFileButton, replacementsButton, historyButton]]
+    property bool showLastCopyNotice: false
+    readonly property var historyService: voxtype && voxtype.history ? voxtype.history : null
+    readonly property var controlRows: [[backendDropdown, unloadButton], [languageDropdown], [applyButton, copyLastButton], [configureButton, configFileButton, replacementsButton, historyButton]]
     readonly property var actions: [].concat.apply([], controlRows)
     readonly property var languageOptions: voxtype ? voxtype.languageOptionsFor(draftModelId) : []
     readonly property var selectedModel: voxtype ? voxtype.modelFor(draftModelId) : null
@@ -40,6 +42,14 @@ KeyboardPanel {
             root.voxtype.applySelection(root.draftModelId, root.draftLanguage);
     }
 
+    function copyLastTranscript() {
+        if (!root.historyService || root.historyService.busy)
+            return;
+        root.showLastCopyNotice = true;
+        // Resolve the newest stored entry, not a stale or search-filtered row.
+        root.historyService.copy("latest");
+    }
+
     function syncDrafts() {
         if (!root.voxtype || root.draftTouched)
             return;
@@ -52,6 +62,7 @@ KeyboardPanel {
     function prepareOpen() {
         root.unloadingModel = false;
         root.showingHistory = false;
+        root.showLastCopyNotice = false;
         root.actionIndex = 0;
         root.draftTouched = false;
         root.syncDrafts();
@@ -105,6 +116,7 @@ KeyboardPanel {
             return;
         }
         var action = ({
+                c: copyLastButton,
                 v: configureButton,
                 s: configFileButton,
                 r: replacementsButton,
@@ -313,24 +325,61 @@ KeyboardPanel {
                     Qt.callLater(root.focusControls)
             }
 
-            ApplySelectionButton {
-                id: applyButton
+            Row {
+                id: primaryActions
                 width: parent.width
-                label: root.voxtype && root.voxtype.busy ? root.voxtype.stateLabel : root.selectedModel && root.selectedModel.codes.indexOf(root.draftLanguage) === -1 ? "Choose a spoken language first" : "Load STT model / Apply language selection"
-                spinning: root.voxtype && root.voxtype.busy
-                checkColor: root.ready
-                busyColor: root.warning
-                enabled: root.canApply
-                opacity: enabled || spinning ? 1 : 0.45
-                bordered: true
-                hasCursor: root.panelOwner.opened && root.actionIndex === 3
-                onHovered: function (hovered) {
-                    if (hovered)
-                        root.actionIndex = 3;
+                height: Math.max(applyButton.implicitHeight, copyLastButton.implicitHeight)
+                spacing: Style.space(6)
+
+                ApplySelectionButton {
+                    id: applyButton
+                    width: (parent.width - parent.spacing) * implicitWidth / (applyButton.implicitWidth + copyLastButton.implicitWidth)
+                    height: parent.height
+                    label: root.voxtype && root.voxtype.busy ? root.voxtype.stateLabel : "Apply model/language"
+                    spinning: root.voxtype && root.voxtype.busy
+                    checkColor: root.ready
+                    busyColor: root.warning
+                    enabled: root.canApply
+                    opacity: enabled || spinning ? 1 : 0.45
+                    bordered: true
+                    hasCursor: root.panelOwner.opened && root.actionIndex === root.actions.indexOf(applyButton)
+                    onHovered: function (hovered) {
+                        if (hovered)
+                            root.actionIndex = root.actions.indexOf(applyButton);
+                    }
+                    foreground: root.foreground
+                    fontFamily: root.fontFamily
+                    onClicked: root.applyDraft()
                 }
-                foreground: root.foreground
-                fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
-                onClicked: root.applyDraft()
+
+                CopyLastTranscriptButton {
+                    id: copyLastButton
+                    width: parent.width - applyButton.width - parent.spacing
+                    height: parent.height
+                    shortcutColor: root.warning
+                    foreground: root.foreground
+                    fontFamily: root.fontFamily
+                    bordered: true
+                    enabled: root.historyService && !root.historyService.busy
+                    opacity: enabled ? 1 : 0.45
+                    hasCursor: root.panelOwner.opened && root.actionIndex === root.actions.indexOf(copyLastButton)
+                    onHovered: function (hovered) {
+                        if (hovered)
+                            root.actionIndex = root.actions.indexOf(copyLastButton);
+                    }
+                    onClicked: root.copyLastTranscript()
+                }
+            }
+
+            Text {
+                width: parent.width
+                visible: root.showLastCopyNotice && text !== ""
+                text: root.historyService ? root.historyService.error || root.historyService.notice : ""
+                textFormat: Text.PlainText
+                wrapMode: Text.WordWrap
+                color: root.historyService && root.historyService.error ? root.urgent : root.ready
+                font.family: root.fontFamily
+                font.pixelSize: Style.font.caption
             }
 
             Row {

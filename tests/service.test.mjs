@@ -160,7 +160,23 @@ for (const loaded of [false, true, false, true]) {
 assert.ok(!controls.includes("recover"));
 assert.ok(!controls.includes("Language is controlled by this model."));
 assert.ok(!controls.includes("Choose the language you are speaking."));
-assert.ok(controls.includes('"Load STT model / Apply language selection"'));
+assert.ok(controls.includes('"Apply model/language"'));
+const copiedIds = [];
+const latest = vm.createContext({ root: { historyService: {
+  busy: false, query: "old search", entries: [{ id: "stale" }],
+  copy(id) { copiedIds.push(id); },
+} } });
+vm.runInContext(qmlFunction(controls, "copyLastTranscript"), latest);
+latest.copyLastTranscript();
+assert.deepEqual(copiedIds, ["latest"]);
+assert.equal(latest.root.showLastCopyNotice, true);
+latest.root.historyService.busy = true;
+latest.copyLastTranscript();
+assert.equal(copiedIds.length, 1);
+latest.root.historyService = null;
+latest.copyLastTranscript();
+assert.equal(copiedIds.length, 1);
+console.log("ok - copy last transcript asks the history for the newest entry");
 assert.ok(controls.includes("checkColor: root.ready"));
 assert.ok(!widget.includes("slotSize: Style.bar.statusSlot"));
 const launch = vm.createContext({
@@ -244,23 +260,23 @@ assert.ok(controls.includes("open: root.panelOwner.opened && !root.editingReplac
 let closes = 0;
 const shortcuts = vm.createContext({ root: {
     closeRequested() { closes++; }, actionIndex: 0,
-    actions: ["model", "unload", "language", "apply", "tui", "settings", "replacements", "history"],
-    controlRows: [["model", "unload"], ["language"], ["apply"],
+    actions: ["model", "unload", "language", "apply", "copy", "tui", "settings", "replacements", "history"],
+    controlRows: [["model", "unload"], ["language"], ["apply", "copy"],
       ["tui", "settings", "replacements", "history"]], focusControls() {},
-  }, configureButton: button, configFileButton: button,
+  }, copyLastButton: button, configureButton: button, configFileButton: button,
   replacementsButton: button, historyButton: button,
   backendDropdown: { close() {} }, languageDropdown: { close() {} } });
 vm.runInContext(qmlFunction(controls, "activateShortcut"), shortcuts);
 const previousClicks = clicks;
-for (const key of ["v", "S", "R", "t", "x", "+"]) shortcuts.activateShortcut(key);
-assert.equal(clicks - previousClicks, 4);
+for (const key of ["c", "C", "v", "S", "R", "t", "x", "+"]) shortcuts.activateShortcut(key);
+assert.equal(clicks - previousClicks, 6);
 shortcuts.activateShortcut("q");
 shortcuts.activateShortcut("Q");
 assert.equal(closes, 2);
 assert.ok(controls.includes('blocked: root.unloadingModel || backendDropdown.popupOpen || languageDropdown.popupOpen'));
 button.enabled = false;
 shortcuts.activateShortcut("r");
-assert.equal(clicks - previousClicks, 4);
+assert.equal(clicks - previousClicks, 6);
 vm.runInContext(qmlFunction(controls, "moveControl"), shortcuts);
 shortcuts.moveControl(1);
 assert.equal(shortcuts.root.actionIndex, 1);
@@ -282,20 +298,17 @@ shortcuts.moveCursor(1, 0);
 assert.equal(shortcuts.root.actionIndex, 2);
 shortcuts.moveCursor(0, 1);
 assert.equal(shortcuts.root.actionIndex, 3);
-shortcuts.moveCursor(0, 1);
-assert.equal(shortcuts.root.actionIndex, 4);
-shortcuts.moveCursor(1, 0);
-assert.equal(shortcuts.root.actionIndex, 5);
-shortcuts.moveCursor(1, 0);
-assert.equal(shortcuts.root.actionIndex, 6);
-shortcuts.moveCursor(1, 0);
-assert.equal(shortcuts.root.actionIndex, 7);
 shortcuts.moveCursor(1, 0);
 assert.equal(shortcuts.root.actionIndex, 4);
 shortcuts.moveCursor(-1, 0);
-assert.equal(shortcuts.root.actionIndex, 7);
-shortcuts.moveCursor(0, -1);
 assert.equal(shortcuts.root.actionIndex, 3);
+shortcuts.moveCursor(0, 1);
+for (const [step, index] of [[0, 5], [1, 6], [1, 7], [1, 8], [1, 5], [-1, 8]]) {
+  if (step) shortcuts.moveCursor(step, 0);
+  assert.equal(shortcuts.root.actionIndex, index);
+}
+shortcuts.moveCursor(0, -1);
+assert.equal(shortcuts.root.actionIndex, 4);
 assert.ok(controls.indexOf("NoticeSection {") < controls.indexOf('label: "Speech model"'));
 console.log("ok - row/column movement, all-control Tab cycle, and unload-only picker");
 

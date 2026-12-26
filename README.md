@@ -31,10 +31,14 @@ Disabling or removing the plugin does not restore that entry automatically
 
 ## Use
 
+![The panel with model, language and copy last transcript](images/panel.png)
+
 - **Left-click** the microphone to open model and language controls.
-- Choose an installed model and language, then select **Load / Apply**.
+- Choose an installed model and language, then select **Apply model/language**.
 - Wait for **Ready** before dictating. Finish dictation before switching.
 - Select the red eject icon to unload the current model. Its files stay on disk.
+- Click **[C]opy last transcript**, or press `c`, to copy the newest finished
+  dictation without opening the history.
 - Select **Transcripts** to search, review, copy, or explicitly delete completed
   dictations. Click an entry or press Enter to copy it; arrow-key browsing does
   not copy. Use the mouse wheel or scrollbar to read long transcripts.
@@ -70,6 +74,7 @@ Inside the panel:
 | `v`                 | Open TUI                  |
 | `s`                 | Open settings             |
 | `r`                 | Edit replacements         |
+| `c`                 | Copy last transcript      |
 | `t`                 | Open transcript history   |
 | `q` / `Esc`         | Close the panel or dialog |
 
@@ -92,6 +97,8 @@ Save and close to apply and return to the panel. New pairs append; existing
 entries keep their order. Finish dictation before saving.
 
 ## Transcript privacy and delivery
+
+![Transcripts with search and preview](images/transcripts.png)
 
 The helper saves each finished dictation as text before Voxtype types it, so one
 that landed in the wrong window is not lost. The files are readable only by you,

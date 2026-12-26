@@ -10,6 +10,8 @@ Button {
   property color busyColor: Commons.Color.accent
   property bool spinning: false
   Accessible.name: label
+  implicitWidth: check.implicitWidth + caption.implicitWidth + contents.spacing
+    + leftPadding + rightPadding + Border.left(borderSpec) + Border.right(borderSpec)
   implicitHeight: Math.max(Style.spacing.controlHeight, contents.implicitHeight
     + verticalPadding * 2 + Border.top(borderSpec) + Border.bottom(borderSpec))
 
@@ -36,6 +38,7 @@ Button {
       }
     }
     Text {
+      id: caption
       width: parent.width - check.width - parent.spacing
       anchors.verticalCenter: parent.verticalCenter
       text: root.label
