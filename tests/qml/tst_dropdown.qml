@@ -34,7 +34,7 @@ TestCase {
     id: applyButton
     visible: false
     width: 400
-    label: "Load STT model / Apply language selection"
+    label: "Apply model/language"
     foreground: "#eeeeee"
     checkColor: "#00ff00"
     busyColor: colors.warning

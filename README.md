@@ -32,9 +32,11 @@ Disabling or removing the plugin does not restore that entry automatically
 ## Use
 
 - **Left-click** the microphone to open model and language controls.
-- Choose an installed model and language, then select **Load / Apply**.
+- Choose an installed model and language, then select **Apply model/language**.
 - Wait for **Ready** before dictating. Finish dictation before switching.
 - Select the red eject icon to unload the current model. Its files stay on disk.
+- Click **[C]opy last transcript**, or press `c`, to copy the newest finished
+  dictation without opening the history.
 - Select **Transcripts** to search, review, copy, or explicitly delete completed
   dictations. Click an entry or press Enter to copy it; arrow-key browsing does
   not copy. Use the mouse wheel or scrollbar to read long transcripts.
@@ -70,6 +72,7 @@ Inside the panel:
 | `v`                 | Open TUI                  |
 | `s`                 | Open settings             |
 | `r`                 | Edit replacements         |
+| `c`                 | Copy last transcript      |
 | `t`                 | Open transcript history   |
 | `q` / `Esc`         | Close the panel or dialog |
 
