@@ -22,6 +22,7 @@ TestCase {
   property int historyCopies: 0
   property int historySelectionCopies: 0
   property string historySelectionText: ""
+  property int failures: 0
   property int historyDeletes: 0
   property int historyClears: 0
   property string historyQuery: ""
@@ -245,6 +246,28 @@ TestCase {
     passed++
   }
 
+  function test_history_deletes_the_transcript_it_asked_about() {
+    historyDeletes = 0
+    historyFixture.entries = [
+      {id: "newer", timestamp: "2026-01-02T00:00:00Z", text: "newer"},
+      {id: "oldest", timestamp: "2026-01-01T00:00:00Z", text: "oldest"}
+    ]
+    historyView.visible = true
+    historyView.selectedId = "oldest"
+    historyView.requestConfirmation("delete")
+    // A new dictation pushes the oldest entry off the limited list.
+    historyFixture.entries = [
+      {id: "newest", timestamp: "2026-01-03T00:00:00Z", text: "newest"},
+      {id: "newer", timestamp: "2026-01-02T00:00:00Z", text: "newer"}
+    ]
+    historyView.confirmChoice = 0
+    historyView.confirm()
+    compare(historyDeletes, 1)
+    compare(historyQuery, "oldest")
+    historyView.visible = false
+    passed++
+  }
+
   function test_history_highlight_copies_exact_selection() {
     historySelectionCopies = 0
     historySelectionText = ""
@@ -325,8 +348,14 @@ TestCase {
     passed++
   }
 
+  function cleanup() {
+    if (!qtest_results.failed) return
+    failures++
+    console.error("VOXTYPE_CASE_FAILED: " + qtest_results.functionName)
+  }
+
   function cleanupTestCase() {
-    if (passed === 26) console.log("VOXTYPE_QML_TESTS_PASSED")
+    if (failures === 0 && passed === 27) console.log("VOXTYPE_QML_TESTS_PASSED")
     else console.error("VOXTYPE_QML_TESTS_FAILED: " + passed)
   }
 
